@@ -1,0 +1,49 @@
+name: Update AltStore/SideStore Repo
+
+on:
+  schedule:
+    # Sync every 2 hours
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate_repo.py"
+      - ".github/workflows/update-repo.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-repo-json
+  cancel-in-progress: false
+
+jobs:
+  update-repo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate repo.json and patched.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/generate_repo.py
+
+      - name: Commit and push updated source files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repo.json patched.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: sync EeveePrebuilt releases"
+          git push

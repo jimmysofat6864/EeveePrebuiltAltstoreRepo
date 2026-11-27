@@ -1,0 +1,107 @@
+{
+    "name":  "EeveePrebuilt (Unpatched)",
+    "identifier":  "io.github.jimmysofat6864.eeveeprebuilt.unpatched",
+    "sourceURL":  "https://jimmysofat6864.github.io/EeveePrebuiltAltstoreRepo/repo.json",
+    "subtitle":  "EeveeSpotify Unpatched builds for SideStore \u0026 AltStore",
+    "description":  "Auto-updated AltStore/SideStore repository pulling EeveePrebuilt-Unpatched releases directly from github.com/NotDarkn/EeveePrebuilt. Recommended for SideStore, AltStore, and Free Apple Developer Accounts.",
+    "iconURL":  "https://raw.githubusercontent.com/NotDarkn/EeveePrebuilt/Master/Assets/AppIcon/EeveeCustom%403x.png",
+    "headerURL":  "https://raw.githubusercontent.com/NotDarkn/EeveePrebuilt/Master/Images/banner3.png",
+    "website":  "https://jimmysofat6864.github.io/EeveePrebuiltAltstoreRepo",
+    "tintColor":  "#1DB954",
+    "apps":  [
+                 {
+                     "name":  "EeveeSpotify (Unpatched)",
+                     "bundleIdentifier":  "com.spotify.client",
+                     "developerName":  "NotDarkn / SideloadLabs",
+                     "subtitle":  "Free Developer Account / SideStore \u0026 AltStore",
+                     "localizedDescription":  "EeveeSpotifyReincarnated prebuilt IPA (Unpatched) from NotDarkn/EeveePrebuilt. Incompatible extensions/watch bundles are stripped so it installs cleanly with SideStore, AltStore, and Free Apple Developer Accounts. Downloads directly from NotDarkn/EeveePrebuilt GitHub Releases.",
+                     "iconURL":  "https://raw.githubusercontent.com/NotDarkn/EeveePrebuilt/Master/Assets/AppIcon/EeveeCustom%403x.png",
+                     "tintColor":  "#1DB954",
+                     "category":  "entertainment",
+                     "version":  "9.2.2-cb21e44",
+                     "versionDate":  "2026-11-25T23:43:42Z",
+                     "versionDescription":  "EeveeSpotify now supports downloading songs! This is roughly new and may have issues. Report any issues here.\nEeveePrebuilt // 9.2.2-cb21e44\nThis version pulls the latest changes made up to the commit cb21e44 in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.2-3cddb08)\n- Add offline lyrics for tracks downloaded with EeveeSpotify. (#269)\n- Updated Turkish language strings (#273)",
+                     "downloadURL":  "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.2-cb21e44/EeveePrebuilt-Unpatched_cb21e44-9.2.2.ipa",
+                     "size":  132265965,
+                     "versions":  [
+                                      {
+                                          "version":  "9.2.2-cb21e44",
+                                          "date":  "2026-11-25T23:43:42Z",
+                                          "localizedDescription":  "EeveeSpotify now supports downloading songs! This is roughly new and may have issues. Report any issues here.\nEeveePrebuilt // 9.2.2-cb21e44\nThis version pulls the latest changes made up to the commit cb21e44 in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.2-3cddb08)\n- Add offline lyrics for tracks downloaded with EeveeSpotify. (#269)\n- Updated Turkish language strings (#273)",
+                                          "downloadURL":  "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.2-cb21e44/EeveePrebuilt-Unpatched_cb21e44-9.2.2.ipa",
+                                          "size":  132265965,
+                                          "minOSVersion":  "15.0"
+                                      },
+                                      {
+                                          "version":  "9.2.2-3cddb08",
+                                          "date":  "2026-11-23T18:47:57Z",
+                                          "localizedDescription":  "EeveeSpotify now supports downloading songs! This is roughly new and may have issues. Report any issues here.\nEeveePrebuilt // 9.2.2-3cddb08\nThis version pulls the latest changes made up to the commit 3cddb08 in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.2-8c08046)\n- Many fixes to Pixie Manager and Liquid Glass row (#270 - cbc8a58)\n- Delete Pixie\u0027s dead code and Spotify 9.1.x support [57ba3bd]\n- Skip the server-sided download popup in Eevee when Pixie is loaded [a75042c]\n- Show a round Play button where the row is too narrow for the capsule [b609f8f]\n- Read Play/Pause from Spotify\u0027s play button state, not its label [a27e21f]\n- Keep the glass action row on its anchor while a page opens [1f905dc]\n- Show the glass Add button\u0027s saved state as an accent disc [33cd420]\n- Mask non-square Now Playing video artwork, addressing #193 [bde671b]\n- Fix clean share links not working when using Messages, addressing #171 [bde671b]\n- Updated the Hysan Easter Egg [3cddb08]",
+                                          "downloadURL":  "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.2-3cddb08/EeveePrebuilt-Unpatched_3cddb08-9.2.2.ipa",
+                                          "size":  132564632,
+                                          "minOSVersion":  "15.0"
+                                      },
+                                      {
+                                          "version":  "9.2.2-8c08046",
+                                          "date":  "2026-11-22T21:34:09Z",
+                                          "localizedDescription":  "EeveeSpotify now supports downloading songs! This is roughly new and may have issues. Report any issues here.\nEeveePrebuilt // 9.2.2-8c08046\nThis version pulls the latest changes made up to the commit 8c08046 in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.0-313ac37)\n- Updated Spotify to version 9.2.2.2587 (v9.2.2)\n- Fixed EeveeSpotify not working on version 9.2.2 of Spotify.\n- Readded Pixie Download Manager into Spotify 9.2.2.\n- This means that EeveeSpotify can downloads songs again on the latest version of Spotify!",
+                                          "downloadURL":  "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.2-8c08046/EeveePrebuilt-Unpatched_8c08046-9.2.2.ipa",
+                                          "size":  131944269,
+                                          "minOSVersion":  "15.0"
+                                      },
+                                      {
+                                          "version":  "9.2.0-313ac37",
+                                          "date":  "2026-11-22T04:08:25Z",
+                                          "localizedDescription":  "EeveeSpotify now supports downloading songs! This is currently only available for Spotify 9.2.0, and it may still have issues. Report any issues here.\nEeveePrebuilt // 9.2.0-313ac37\nThis version pulls the latest changes made up to the commit 313ac37 in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.0-11a318a)\n- Fixed Spotify elements appearing on the Now Playing screen. [313ac37]\n- This resolves issues #189 \u0026 #194 where the UI would incorrectly display elements in places where it shouldn\u0027t be.",
+                                          "downloadURL":  "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.0-313ac37/EeveePrebuilt-Unpatched_313ac37-9.2.0.ipa",
+                                          "size":  148712281,
+                                          "minOSVersion":  "15.0"
+                                      },
+                                      {
+                                          "version":  "9.2.0-11a318a",
+                                          "date":  "2026-11-17T23:41:54Z",
+                                          "localizedDescription":  "EeveeSpotify now supports downloading songs! This is currently only available for Spotify 9.2.0, and it may still have issues. Report any issues here.\nEeveePrebuilt // 9.2.0-11a318a\nThis version pulls the latest changes made up to the commit 11a318a in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.0-ddcdada)\n- Fix Pixie logging and simplify download diagnostics (SideloadLabs#253)\n- Restore crossfade on spotify 9.2 (SideloadLabs#255)\n- Updated Turkish strings (SideloadLabs#256)",
+                                          "downloadURL":  "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.0-11a318a/EeveePrebuilt-Unpatched_11a318a-9.2.0.ipa",
+                                          "size":  149168586,
+                                          "minOSVersion":  "15.0"
+                                      },
+                                      {
+                                          "version":  "9.2.0-ddcdada",
+                                          "date":  "2026-11-17T00:33:28Z",
+                                          "localizedDescription":  "EeveeSpotify now supports downloading songs! This is currently only available for Spotify 9.2.0 and it may still have issues. Report any issues here.\nEeveePrebuilt // 9.2.0-ddcdada\nThis version pulls the latest changes made up to the commit ddcdada in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.0-871a70e)\n- Updated the donation link in EeveeSpotify, allowing users to donate to any of the 3 developers rather than just one. [31d4a02]\n- Fixed the settings gear having incorrect proportions. (SideloadLabs#223)\n- Fixed the miniplayer artwork sitting too close to the \"capsule edge.\" (SideloadLabs#223)\n- Fixed the Liquid Glass Tab Bar not properly working. [fc38379]\n- Also fixed the LG Tab Bar looking off when the user is offline, alongside similar messages that appear on the bottom. [ddcdada]\n- Fixed custom tabs not properly functioning. [0d9feaa]",
+                                          "downloadURL":  "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.0-ddcdada/EeveePrebuilt-Unpatched_ddcdada-9.2.0.ipa",
+                                          "size":  148741276,
+                                          "minOSVersion":  "15.0"
+                                      },
+                                      {
+                                          "version":  "9.2.0-871a70e",
+                                          "date":  "2026-11-15T20:19:55Z",
+                                          "localizedDescription":  "EeveeSpotify can now DOWNLOAD SONGS!\nThis has been a long wait, and it may not be perfect. Please report issues here.\nEeveePrebuilt // 9.2.0-871a70e\nThis version pulls the latest changes made up to the commit 871a70e in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.0-fd06074)\n- Added Pixie Manager 1.4! EeveeSpotify now has native downloads, audio exporting, and offline devices! (SideloadLabs#239)\n- _note 1: only the unpatched \u0026 patched IPAs support downloads. the .debs do not._\n- _note 2: this seems to only support 9.2.0 at the moment, so when Spotify updates this might not work as well._\n- Restored downloading local playlists over Wi-Fi. (SideloadLabs#231)\n- Fixes hooks that were looking for 9.1.xx only and broke when 9.2.0 came out (SideloadLabs#241)\n- Fixed hooks related to Spotify 9.2 names of the token bridge and ads base services (SideloadLabs#241)\n- Notes why ad preferences services are exempt from audits (SideloadLabs#241)",
+                                          "downloadURL":  "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.0-871a70e/EeveePrebuilt-Unpatched_871a70e-9.2.0.ipa",
+                                          "size":  148732137,
+                                          "minOSVersion":  "15.0"
+                                      },
+                                      {
+                                          "version":  "9.2.0-16c0158",
+                                          "date":  "2026-11-14T00:17:40Z",
+                                          "localizedDescription":  "If you want a stable build, please use 9.1.94-1e637dc.\nThis version, 9.2.0-16c0158, blocks ads but is very broken. I do not recommend using this unless you want the latest Spotify version. Once EeveeSpotify is updated, this warning will be updated for future releases.\nBelow is a list of broken features (but aren\u0027t limited to):\n- Going back to the previous song or seeking the current song no longer works.\n- Premium buttons and Spotify Free tags are present once more.\n- Liquid Glass and other parts of the theme are broken or inconsistent.\nEeveePrebuilt // 9.2.0-16c0158\nThis version pulls the latest changes made up to the commit 16c0158 in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.1.94-1e637dc)\n- Updated Spotify to version 9.2.0.2054 (v9.2.0)\n- Remove anything related to Musixmatch [e3dc64d]\n- This means Musixmatch is no longer included with EeveeSpotify.\n- As unfortunate as this, this was removed under request by Musixmatch. Below is the exact message sent in the Telegram group:\n- \"I have recently gotten an email from Musixmatch that the Musixmatch API was used without authorization. I was given 2 weeks to remove it or they would\u0027ve taken the repository down. I also have to remove older releases.\" - @M0d-4\n- Update the tweak to specify 7.0.1 in the app. [16c0158]",
+                                          "downloadURL":  "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.0-16c0158/EeveePrebuilt-Unpatched_16c0158-9.2.0.ipa",
+                                          "size":  158542183,
+                                          "minOSVersion":  "15.0"
+                                      }
+                                  ]
+                 }
+             ],
+    "news":  [
+                 {
+                     "title":  "EeveePrebuilt 9.2.2-cb21e44",
+                     "identifier":  "io.github.jimmysofat6864.eeveeprebuilt.unpatched.9.2.2-cb21e44",
+                     "caption":  "Latest release synced directly from NotDarkn/EeveePrebuilt.",
+                     "date":  "2026-11-25T23:43:42Z",
+                     "tintColor":  "#1DB954",
+                     "imageURL":  "https://raw.githubusercontent.com/NotDarkn/EeveePrebuilt/Master/Images/banner3.png",
+                     "notify":  false,
+                     "url":  "https://github.com/NotDarkn/EeveePrebuilt/releases/tag/9.2.2-cb21e44",
+                     "appID":  "com.spotify.client"
+                 }
+             ]
+}

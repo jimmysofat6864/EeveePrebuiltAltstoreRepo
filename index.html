@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EeveePrebuilt — SideStore &amp; AltStore Repo</title>
+  <meta name="description" content="Auto-updated SideStore and AltStore repository for NotDarkn/EeveePrebuilt releases." />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #131922;
+      --border: #232d3b;
+      --text: #eef2f7;
+      --muted: #98a4b3;
+      --accent: #1db954;
+      --accent-hover: #22d05f;
+      --altstore: #007aff;
+      --altstore-hover: #248eff;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-text: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #13251b 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 28px 16px 48px;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .hero img {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #000;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(29, 185, 84, 0.15);
+      color: #5ee68d;
+      border: 1px solid rgba(29, 185, 84, 0.35);
+    }
+
+    .badge.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .desc {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-sidestore {
+      background: var(--accent);
+      color: #06210f;
+    }
+
+    .btn-sidestore:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-altstore {
+      background: var(--altstore);
+      color: #fff;
+    }
+
+    .btn-altstore:hover {
+      background: var(--altstore-hover);
+    }
+
+    .btn-secondary {
+      background: #1a2330;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #3a495e;
+    }
+
+    .url-box {
+      display: block;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #0a0e13;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .meta-item {
+      background: #0d1219;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .meta-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    pre.changelog {
+      margin: 12px 0 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0a0e13;
+      border: 1px solid var(--border);
+      color: #cfd8e3;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    footer a {
+      color: #7cd99b;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <img
+        src="https://raw.githubusercontent.com/NotDarkn/EeveePrebuilt/Master/Assets/AppIcon/EeveeCustom%403x.png"
+        alt="EeveeSpotify Icon"
+      />
+      <div>
+        <h1>EeveePrebuilt Repo</h1>
+        <p class="subtitle">
+          Auto-synced SideStore &amp; AltStore source pulling IPAs directly from
+          <a href="https://github.com/NotDarkn/EeveePrebuilt/releases" style="color: #7cd99b;">NotDarkn/EeveePrebuilt</a>.
+        </p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Unpatched Feed (Recommended)</h2>
+        <span class="badge">SideStore / AltStore &bull; Free Account</span>
+      </div>
+      <p class="desc">
+        Serves <code>EeveePrebuilt-Unpatched</code>. Incompatible extensions and Watch bundles are stripped so it installs cleanly with SideStore, AltStore, and Free Apple Developer Accounts.
+      </p>
+      <div class="btn-row">
+        <a
+          class="btn btn-sidestore"
+          href="sidestore://source?url=https%3A%2F%2Fjimmysofat6864.github.io%2FEeveePrebuiltAltstoreRepo%2Frepo.json"
+        >
+          Add to SideStore
+        </a>
+        <a
+          class="btn btn-altstore"
+          href="altstore://source?url=https%3A%2F%2Fjimmysofat6864.github.io%2FEeveePrebuiltAltstoreRepo%2Frepo.json"
+        >
+          Add to AltStore
+        </a>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-copy="https://jimmysofat6864.github.io/EeveePrebuiltAltstoreRepo/repo.json"
+        >
+          Copy Repo URL
+        </button>
+      </div>
+      <code class="url-box">https://jimmysofat6864.github.io/EeveePrebuiltAltstoreRepo/repo.json</code>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Patched Feed</h2>
+        <span class="badge warn">TrollStore / Paid Cert Only</span>
+      </div>
+      <p class="desc">
+        Serves <code>EeveePrebuilt-Patched</code>. Intended only for TrollStore or Paid Apple Developer Certificates. Do not use this feed on a free SideStore/AltStore account.
+      </p>
+      <div class="btn-row">
+        <a
+          class="btn btn-sidestore"
+          href="sidestore://source?url=https%3A%2F%2Fjimmysofat6864.github.io%2FEeveePrebuiltAltstoreRepo%2Fpatched.json"
+        >
+          Add Patched to SideStore
+        </a>
+        <a
+          class="btn btn-altstore"
+          href="altstore://source?url=https%3A%2F%2Fjimmysofat6864.github.io%2FEeveePrebuiltAltstoreRepo%2Fpatched.json"
+        >
+          Add Patched to AltStore
+        </a>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-copy="https://jimmysofat6864.github.io/EeveePrebuiltAltstoreRepo/patched.json"
+        >
+          Copy Patched URL
+        </button>
+      </div>
+      <code class="url-box">https://jimmysofat6864.github.io/EeveePrebuiltAltstoreRepo/patched.json</code>
+    </section>
+
+    <section class="card" id="latest-status">
+      <div class="card-header">
+        <h2>Latest Synced Release</h2>
+        <span class="badge" id="sync-badge">Loading&hellip;</span>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="meta-label">Version</div>
+          <div class="meta-value" id="latest-version">&mdash;</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Published</div>
+          <div class="meta-value" id="latest-date">&mdash;</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Unpatched Size</div>
+          <div class="meta-value" id="latest-size">&mdash;</div>
+        </div>
+      </div>
+      <pre class="changelog" id="latest-notes">Loading release notes from repo.json&hellip;</pre>
+    </section>
+
+    <footer>
+      Source repository:
+      <a href="https://github.com/jimmysofat6864/EeveePrebuiltAltstoreRepo">jimmysofat6864/EeveePrebuiltAltstoreRepo</a>
+      &bull; Upstream builds:
+      <a href="https://github.com/NotDarkn/EeveePrebuilt">NotDarkn/EeveePrebuilt</a>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll("button[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const value = btn.getAttribute("data-copy");
+        const original = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(value);
+          btn.textContent = "Copied!";
+        } catch {
+          btn.textContent = "Copy failed";
+        }
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1600);
+      });
+    });
+
+    async function loadLatest() {
+      const badge = document.getElementById("sync-badge");
+      try {
+        const res = await fetch("./repo.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const app = data.apps?.[0];
+        if (!app) throw new Error("No app entry found");
+
+        document.getElementById("latest-version").textContent = app.version || "Unknown";
+        const dateStr = app.versionDate ? new Date(app.versionDate).toLocaleDateString() : "Unknown";
+        document.getElementById("latest-date").textContent = dateStr;
+        const sizeMb = app.size ? `${(app.size / (1024 * 1024)).toFixed(1)} MB` : "Unknown";
+        document.getElementById("latest-size").textContent = sizeMb;
+        document.getElementById("latest-notes").textContent = app.versionDescription || "No release notes.";
+        badge.textContent = `${app.versions?.length || 1} release(s)`;
+      } catch (err) {
+        badge.textContent = "Unavailable";
+        badge.classList.add("warn");
+        document.getElementById("latest-notes").textContent =
+          "Could not load repo.json yet. Run the GitHub Action or enable GitHub Pages.";
+      }
+    }
+
+    loadLatest();
+  </script>
+</body>
+</html>
