@@ -18,12 +18,20 @@
       "iconURL": "https://raw.githubusercontent.com/NotDarkn/EeveePrebuilt/Master/Assets/AppIcon/EeveeCustom%403x.png",
       "tintColor": "#1DB954",
       "category": "entertainment",
-      "version": "9.2.2-cb21e44",
-      "versionDate": "2026-11-25T23:43:42Z",
-      "versionDescription": "EeveeSpotify now supports downloading songs! This is roughly new and may have issues. Report any issues here.\nEeveePrebuilt // 9.2.2-cb21e44\nThis version pulls the latest changes made up to the commit cb21e44 in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.2-3cddb08)\n- Add offline lyrics for tracks downloaded with EeveeSpotify. (#269)\n- Updated Turkish language strings (#273)",
-      "downloadURL": "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.2-cb21e44/EeveePrebuilt-Patched_cb21e44-9.2.2.ipa",
-      "size": 133395411,
+      "version": "9.2.2-56043a4",
+      "versionDate": "2026-11-28T03:24:16Z",
+      "versionDescription": "EeveePrebuilt // 9.2.2-56043a4\nThis version pulls the latest changes made up to the commit 56043a4 in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.2-cb21e44)\n- Fixed several issues with custom lyrics and glass albums. (#277)\n- The custom lyrics button no longer flickers online.\n- The custom lyrics button follows the playing song.\n- The artist control is now moved outside its own narrow parent, so taps never reached it. Its container is moved instead.\n- Properly romanize Japanese lyrics with Japanese readings (#275)\n- Fixed zxPluginsInject being broken and made the Karoke shader actionable (#221)",
+      "downloadURL": "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.2-56043a4/EeveePrebuilt-Patched_56043a4-9.2.2.ipa",
+      "size": 133397461,
       "versions": [
+        {
+          "version": "9.2.2-56043a4",
+          "date": "2026-11-28T03:24:16Z",
+          "localizedDescription": "EeveePrebuilt // 9.2.2-56043a4\nThis version pulls the latest changes made up to the commit 56043a4 in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.2-cb21e44)\n- Fixed several issues with custom lyrics and glass albums. (#277)\n- The custom lyrics button no longer flickers online.\n- The custom lyrics button follows the playing song.\n- The artist control is now moved outside its own narrow parent, so taps never reached it. Its container is moved instead.\n- Properly romanize Japanese lyrics with Japanese readings (#275)\n- Fixed zxPluginsInject being broken and made the Karoke shader actionable (#221)",
+          "downloadURL": "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.2-56043a4/EeveePrebuilt-Patched_56043a4-9.2.2.ipa",
+          "size": 133397461,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "9.2.2-cb21e44",
           "date": "2026-11-25T23:43:42Z",
@@ -93,14 +101,14 @@
   ],
   "news": [
     {
-      "title": "EeveePrebuilt 9.2.2-cb21e44",
-      "identifier": "io.github.jimmysofat6864.eeveeprebuilt.patched.9.2.2-cb21e44",
+      "title": "EeveePrebuilt 9.2.2-56043a4",
+      "identifier": "io.github.jimmysofat6864.eeveeprebuilt.patched.9.2.2-56043a4",
       "caption": "Latest release synced directly from NotDarkn/EeveePrebuilt.",
-      "date": "2026-11-25T23:43:42Z",
+      "date": "2026-11-28T03:24:16Z",
       "tintColor": "#1DB954",
       "imageURL": "https://raw.githubusercontent.com/NotDarkn/EeveePrebuilt/Master/Images/banner3.png",
       "notify": false,
-      "url": "https://github.com/NotDarkn/EeveePrebuilt/releases/tag/9.2.2-cb21e44",
+      "url": "https://github.com/NotDarkn/EeveePrebuilt/releases/tag/9.2.2-56043a4",
       "appID": "com.spotify.client"
     }
   ]
