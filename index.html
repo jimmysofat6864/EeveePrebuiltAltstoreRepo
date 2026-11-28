@@ -369,7 +369,10 @@
         const app = data.apps?.[0];
         if (!app) throw new Error("No app entry found");
 
-        document.getElementById("latest-version").textContent = app.version || "Unknown";
+        const verLabel = app.buildVersion
+          ? `${app.version} (${app.buildVersion})`
+          : (app.version || "Unknown");
+        document.getElementById("latest-version").textContent = verLabel;
         const dateStr = app.versionDate ? new Date(app.versionDate).toLocaleDateString() : "Unknown";
         document.getElementById("latest-date").textContent = dateStr;
         const sizeMb = app.size ? `${(app.size / (1024 * 1024)).toFixed(1)} MB` : "Unknown";
