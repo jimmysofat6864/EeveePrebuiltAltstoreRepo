@@ -18,7 +18,6 @@ from pathlib import Path
 from typing import Any
 
 UPSTREAM_REPO = "NotDarkn/EeveePrebuilt"
-RELEASES_API_URL = f"https://api.github.com/repos/{UPSTREAM_REPO}/releases?per_page=30"
 UPSTREAM_URL = f"https://github.com/{UPSTREAM_REPO}"
 
 OWNER_REPO = "jimmysofat6864/EeveePrebuiltAltstoreRepo"
@@ -42,6 +41,7 @@ class VariantSpec:
     """Configuration for a single generated AltStore/SideStore source feed."""
 
     filename: str
+    releases_repo: str
     asset_prefix: str
     source_name: str
     source_identifier: str
@@ -55,13 +55,15 @@ class VariantSpec:
 VARIANTS: tuple[VariantSpec, ...] = (
     VariantSpec(
         filename="repo.json",
+        releases_repo=OWNER_REPO,
         asset_prefix="EeveePrebuilt-Unpatched_",
         source_name="EeveePrebuilt (Unpatched)",
         source_identifier="io.github.jimmysofat6864.eeveeprebuilt.unpatched",
         source_subtitle="EeveeSpotify Unpatched builds for SideStore & AltStore",
         source_description=(
-            "Auto-updated AltStore/SideStore repository pulling EeveePrebuilt-Unpatched "
-            "releases directly from github.com/NotDarkn/EeveePrebuilt. "
+            "Auto-updated AltStore/SideStore repository for EeveePrebuilt-Unpatched "
+            "releases from github.com/NotDarkn/EeveePrebuilt with incremented build numbers "
+            "so SideStore detects every tweak update automatically. "
             "Recommended for SideStore, AltStore, and Free Apple Developer Accounts."
         ),
         app_name="EeveeSpotify (Unpatched)",
@@ -70,11 +72,12 @@ VARIANTS: tuple[VariantSpec, ...] = (
             "EeveeSpotifyReincarnated prebuilt IPA (Unpatched) from NotDarkn/EeveePrebuilt. "
             "Incompatible extensions/watch bundles are stripped so it installs cleanly with "
             "SideStore, AltStore, and Free Apple Developer Accounts. "
-            "Downloads directly from NotDarkn/EeveePrebuilt GitHub Releases."
+            "Mirrored with an incremented CFBundleVersion so SideStore prompts for every tweak update."
         ),
     ),
     VariantSpec(
         filename="patched.json",
+        releases_repo=UPSTREAM_REPO,
         asset_prefix="EeveePrebuilt-Patched_",
         source_name="EeveePrebuilt (Patched)",
         source_identifier="io.github.jimmysofat6864.eeveeprebuilt.patched",
@@ -97,8 +100,9 @@ VARIANTS: tuple[VariantSpec, ...] = (
 )
 
 
-def fetch_releases(api_url: str = RELEASES_API_URL) -> list[dict[str, Any]]:
-    """Fetch GitHub releases JSON from the upstream repository."""
+def fetch_releases(repo: str) -> list[dict[str, Any]]:
+    """Fetch GitHub releases JSON from a repository."""
+    api_url = f"https://api.github.com/repos/{repo}/releases?per_page=30"
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": f"{OWNER_REPO}-generator",
@@ -450,13 +454,20 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv if argv is not None else sys.argv[1:])
 
-    if args.input_json is not None:
-        releases = json.loads(args.input_json.read_text(encoding="utf-8"))
-    else:
-        releases = fetch_releases()
-
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    releases_by_repo: dict[str, list[dict[str, Any]]] = {}
+
     for spec in VARIANTS:
+        if args.input_json is not None:
+            releases = json.loads(args.input_json.read_text(encoding="utf-8"))
+        else:
+            if spec.releases_repo not in releases_by_repo:
+                fetched = fetch_releases(spec.releases_repo)
+                if not fetched and spec.releases_repo != UPSTREAM_REPO:
+                    fetched = releases_by_repo.setdefault(UPSTREAM_REPO, fetch_releases(UPSTREAM_REPO))
+                releases_by_repo[spec.releases_repo] = fetched
+            releases = releases_by_repo[spec.releases_repo]
+
         out_path = args.output_dir / spec.filename
         cache = load_cached_metadata(out_path)
         payload = build_source_payload(
