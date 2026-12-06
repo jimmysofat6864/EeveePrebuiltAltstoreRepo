@@ -10,7 +10,7 @@ on:
       - main
     paths:
       - "scripts/generate_repo.py"
-      - "scripts/mirror_unpatched.py"
+      - "scripts/mirror_ipas.py"
       - ".github/workflows/update-repo.yml"
 
 permissions:
@@ -32,10 +32,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Mirror latest Unpatched IPA with bumped buildVersion
+      - name: Mirror latest Unpatched & Patched IPAs with bumped versions
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/mirror_unpatched.py
+        run: python3 scripts/mirror_ipas.py
 
       - name: Generate repo.json and patched.json
         env:

@@ -20,7 +20,7 @@ GitHub strips custom `sidestore://` and `altstore://` links inside Markdown file
 | Feed | Target IPA | Who It Is For | Direct Source URL |
 | --- | --- | --- | --- |
 | **Unpatched (Recommended)** | `EeveePrebuilt-Unpatched_*.ipa` | **SideStore, AltStore, Free Apple Developer Accounts** | `https://jimmysofat6864.github.io/EeveePrebuiltAltstoreRepo/repo.json` |
-| **Patched** | `EeveePrebuilt-Patched_*.ipa` | **TrollStore or Paid Apple Developer Certificates** | `https://jimmysofat6864.github.io/EeveePrebuiltAltstoreRepo/patched.json` |
+| **Patched** | `EeveePrebuilt-Patched_*.ipa` | **SideStore / AltStore with Paid Apple Developer Certificates** *(TrollStore users: download directly from `NotDarkn/EeveePrebuilt`)* | `https://jimmysofat6864.github.io/EeveePrebuiltAltstoreRepo/patched.json` |
 
 Raw GitHub fallback URLs (work even without GitHub Pages):
 - Unpatched: `https://raw.githubusercontent.com/jimmysofat6864/EeveePrebuiltAltstoreRepo/main/repo.json`

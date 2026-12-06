@@ -77,24 +77,24 @@ VARIANTS: tuple[VariantSpec, ...] = (
     ),
     VariantSpec(
         filename="patched.json",
-        releases_repo=UPSTREAM_REPO,
+        releases_repo=OWNER_REPO,
         asset_prefix="EeveePrebuilt-Patched_",
         source_name="EeveePrebuilt (Patched)",
         source_identifier="io.github.jimmysofat6864.eeveeprebuilt.patched",
-        source_subtitle="EeveeSpotify Patched builds for TrollStore & Paid Certs",
+        source_subtitle="EeveeSpotify Patched builds for Paid Cert SideStore & AltStore",
         source_description=(
-            "Auto-updated AltStore/SideStore repository pulling EeveePrebuilt-Patched "
-            "releases directly from github.com/NotDarkn/EeveePrebuilt. "
-            "Intended ONLY for TrollStore or Paid Apple Developer Certificates "
-            "(use repo.json / Unpatched for Free SideStore or AltStore accounts)."
+            "Auto-updated AltStore/SideStore repository for EeveePrebuilt-Patched "
+            "releases from github.com/NotDarkn/EeveePrebuilt with incremented version numbers "
+            "so SideStore detects every tweak update automatically. "
+            "For Paid Apple Developer Certificates only (for TrollStore, download directly from github.com/NotDarkn/EeveePrebuilt)."
         ),
         app_name="EeveeSpotify (Patched)",
-        app_subtitle="TrollStore / Paid Developer Certificate Only",
+        app_subtitle="Paid Developer Cert / SideStore & AltStore",
         app_description=(
             "EeveeSpotifyReincarnated prebuilt IPA (Patched) from NotDarkn/EeveePrebuilt. "
-            "Intended for TrollStore or Paid Apple Developer Certificates. "
-            "If you use a Free Apple Developer Account with SideStore or AltStore, "
-            "use the Unpatched feed (repo.json) instead."
+            "Intended for SideStore/AltStore with a Paid Apple Developer Certificate "
+            "(for TrollStore, download the original IPA directly from NotDarkn/EeveePrebuilt). "
+            "Mirrored with an incremented version so SideStore prompts for every tweak update."
         ),
     ),
 )
