@@ -64,6 +64,32 @@ def download_file(url: str, dest: Path) -> None:
             out.write(chunk)
 
 
+def next_short_version(base_short: str, existing_repo_json: Path) -> str:
+    """Encode tweak updates into major.minor.(patch*100+N) so SideStore's SemanticVersion detects updates."""
+    parts = [int(p) for p in re.findall(r"\d+", base_short)[:3]]
+    while len(parts) < 3:
+        parts.append(0)
+    major, minor, patch = parts[0], parts[1], parts[2]
+    base_num = patch * 100
+
+    max_counter = 0
+    if existing_repo_json.exists():
+        try:
+            data = json.loads(existing_repo_json.read_text(encoding="utf-8"))
+            for app in data.get("apps") or []:
+                for ver in app.get("versions") or []:
+                    v_str = str(ver.get("version") or "")
+                    m = re.fullmatch(rf"{major}\.{minor}\.(\d+)", v_str)
+                    if m:
+                        v_patch = int(m.group(1))
+                        if base_num < v_patch < base_num + 100:
+                            max_counter = max(max_counter, v_patch - base_num)
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    return f"{major}.{minor}.{base_num + max_counter + 1}"
+
+
 def next_build_version(base_build: str, existing_repo_json: Path) -> str:
     """Compute a strictly increasing CFBundleVersion (e.g. 920202587.1 -> 920202587.2)."""
     base_clean = re.sub(r"[^0-9.]", "", base_build).strip(".") or "1"
@@ -88,9 +114,14 @@ def next_build_version(base_build: str, existing_repo_json: Path) -> str:
     return f"{base_prefix}.{max_patch + 1}"
 
 
-def patch_ipa_build_version(src_ipa: Path, dst_ipa: Path, new_build_version: str) -> tuple[str, str]:
-    """Copy src_ipa to dst_ipa while updating CFBundleVersion in Payload/*.app/Info.plist."""
-    short_version = ""
+def patch_ipa_versions(
+    src_ipa: Path,
+    dst_ipa: Path,
+    new_short_version: str,
+    new_build_version: str,
+) -> tuple[str, str]:
+    """Copy src_ipa to dst_ipa while updating CFBundleShortVersionString and CFBundleVersion."""
+    orig_short = ""
     patched = False
 
     with zipfile.ZipFile(src_ipa, "r") as zin, zipfile.ZipFile(dst_ipa, "w") as zout:
@@ -100,7 +131,8 @@ def patch_ipa_build_version(src_ipa: Path, dst_ipa: Path, new_build_version: str
                 plist = plistlib.loads(data)
                 if not isinstance(plist, dict):
                     raise RuntimeError(f"Unexpected Info.plist structure in {info.filename}")
-                short_version = str(plist.get("CFBundleShortVersionString") or "").strip()
+                orig_short = str(plist.get("CFBundleShortVersionString") or "").strip()
+                plist["CFBundleShortVersionString"] = new_short_version
                 plist["CFBundleVersion"] = new_build_version
                 data = plistlib.dumps(plist, fmt=plistlib.FMT_BINARY, sort_keys=False)
                 patched = True
@@ -113,16 +145,18 @@ def patch_ipa_build_version(src_ipa: Path, dst_ipa: Path, new_build_version: str
 
     if not patched:
         raise RuntimeError("Payload/*.app/Info.plist not found in downloaded IPA")
-    return short_version, new_build_version
+    return orig_short, new_build_version
 
 
-def read_base_build_version(ipa_path: Path) -> str:
-    """Read CFBundleVersion from a local IPA."""
+def read_base_versions(ipa_path: Path) -> tuple[str, str]:
+    """Read (CFBundleShortVersionString, CFBundleVersion) from a local IPA."""
     with zipfile.ZipFile(ipa_path, "r") as zin:
         for name in zin.namelist():
             if re.fullmatch(r"Payload/[^/]+\.app/Info\.plist", name):
                 plist = plistlib.loads(zin.read(name))
-                return str(plist.get("CFBundleVersion") or "1").strip()
+                short_ver = str(plist.get("CFBundleShortVersionString") or "1.0.0").strip()
+                build_ver = str(plist.get("CFBundleVersion") or "1").strip()
+                return short_ver, build_ver
     raise RuntimeError("Payload/*.app/Info.plist not found in downloaded IPA")
 
 
@@ -177,13 +211,32 @@ def main() -> int:
         raise RuntimeError(f"No valid {ASSET_PREFIX}*.ipa release found in {UPSTREAM_REPO}")
 
     tag_name = str(latest_upstream["tag_name"])
+    repo_root = Path(__file__).resolve().parent.parent
+    repo_json_path = repo_root / "repo.json"
+
     mirror_releases = github_request(
         f"https://api.github.com/repos/{MIRROR_REPO}/releases?per_page=20",
         token=token,
     )
-    if any(str(rel.get("tag_name")) == tag_name for rel in mirror_releases):
-        print(f"Mirror already has latest upstream release {tag_name}; nothing to do.")
-        return 0
+    existing_mirror = next(
+        (rel for rel in mirror_releases if str(rel.get("tag_name")) == tag_name),
+        None,
+    )
+    if existing_mirror is not None:
+        # Re-mirror once if the existing mirrored release did not bump CFBundleShortVersionString yet.
+        current_app_ver = ""
+        if repo_json_path.exists():
+            try:
+                rj = json.loads(repo_json_path.read_text(encoding="utf-8"))
+                current_app_ver = str((rj.get("apps") or [{}])[0].get("version") or "")
+            except (OSError, json.JSONDecodeError):
+                pass
+        ver_parts = [int(p) for p in re.findall(r"\d+", current_app_ver)[:3]]
+        if len(ver_parts) == 3 and ver_parts[2] >= 100:
+            print(f"Mirror already has latest upstream release {tag_name} ({current_app_ver}); nothing to do.")
+            return 0
+        print(f"Replacing un-bumped mirrored release {tag_name} (was {current_app_ver})...")
+        prune_old_releases(token, [existing_mirror], keep=0)
 
     asset = next(
         a
@@ -194,9 +247,6 @@ def main() -> int:
     asset_name = str(asset["name"])
     asset_url = str(asset["browser_download_url"])
 
-    repo_root = Path(__file__).resolve().parent.parent
-    repo_json_path = repo_root / "repo.json"
-
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
         src_ipa = tmp / f"orig_{asset_name}"
@@ -205,10 +255,14 @@ def main() -> int:
         print(f"Downloading {asset_name} from {UPSTREAM_REPO}...")
         download_file(asset_url, src_ipa)
 
-        base_build = read_base_build_version(src_ipa)
+        base_short, base_build = read_base_versions(src_ipa)
+        new_short = next_short_version(base_short, repo_json_path)
         new_build = next_build_version(base_build, repo_json_path)
-        short_ver, _ = patch_ipa_build_version(src_ipa, dst_ipa, new_build)
-        print(f"Patched Info.plist: version={short_ver}, CFBundleVersion={base_build} -> {new_build}")
+        patch_ipa_versions(src_ipa, dst_ipa, new_short, new_build)
+        print(
+            f"Patched Info.plist: CFBundleShortVersionString={base_short} -> {new_short}, "
+            f"CFBundleVersion={base_build} -> {new_build}"
+        )
 
         release_payload = json.dumps(
             {
@@ -244,7 +298,7 @@ def main() -> int:
     if len(updated_mirror_releases) > KEEP_RELEASES:
         prune_old_releases(token, updated_mirror_releases, KEEP_RELEASES)
 
-    print(f"Successfully mirrored {tag_name} with buildVersion={new_build}.")
+    print(f"Successfully mirrored {tag_name} with version={new_short}, buildVersion={new_build}.")
     return 0
 
 
