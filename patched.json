@@ -2,8 +2,8 @@
   "name": "EeveePrebuilt (Patched)",
   "identifier": "io.github.jimmysofat6864.eeveeprebuilt.patched",
   "sourceURL": "https://jimmysofat6864.github.io/EeveePrebuiltAltstoreRepo/patched.json",
-  "subtitle": "EeveeSpotify Patched builds for TrollStore & Paid Certs",
-  "description": "Auto-updated AltStore/SideStore repository pulling EeveePrebuilt-Patched releases directly from github.com/NotDarkn/EeveePrebuilt. Intended ONLY for TrollStore or Paid Apple Developer Certificates (use repo.json / Unpatched for Free SideStore or AltStore accounts).",
+  "subtitle": "EeveeSpotify Patched builds for Paid Cert SideStore & AltStore",
+  "description": "Auto-updated AltStore/SideStore repository for EeveePrebuilt-Patched releases from github.com/NotDarkn/EeveePrebuilt with incremented version numbers so SideStore detects every tweak update automatically. For Paid Apple Developer Certificates only (for TrollStore, download directly from github.com/NotDarkn/EeveePrebuilt).",
   "iconURL": "https://raw.githubusercontent.com/NotDarkn/EeveePrebuilt/Master/Assets/AppIcon/EeveeCustom%403x.png",
   "headerURL": "https://raw.githubusercontent.com/NotDarkn/EeveePrebuilt/Master/Images/banner3.png",
   "website": "https://jimmysofat6864.github.io/EeveePrebuiltAltstoreRepo",
@@ -13,45 +13,36 @@
       "name": "EeveeSpotify (Patched)",
       "bundleIdentifier": "com.spotify.client",
       "developerName": "NotDarkn / SideloadLabs",
-      "subtitle": "TrollStore / Paid Developer Certificate Only",
-      "localizedDescription": "EeveeSpotifyReincarnated prebuilt IPA (Patched) from NotDarkn/EeveePrebuilt. Intended for TrollStore or Paid Apple Developer Certificates. If you use a Free Apple Developer Account with SideStore or AltStore, use the Unpatched feed (repo.json) instead.",
+      "subtitle": "Paid Developer Cert / SideStore & AltStore",
+      "localizedDescription": "EeveeSpotifyReincarnated prebuilt IPA (Patched) from NotDarkn/EeveePrebuilt. Intended for SideStore/AltStore with a Paid Apple Developer Certificate (for TrollStore, download the original IPA directly from NotDarkn/EeveePrebuilt). Mirrored with an incremented version so SideStore prompts for every tweak update.",
       "iconURL": "https://raw.githubusercontent.com/NotDarkn/EeveePrebuilt/Master/Assets/AppIcon/EeveeCustom%403x.png",
       "tintColor": "#1DB954",
       "category": "entertainment",
-      "version": "9.2.2",
-      "versionDate": "2026-12-02T01:13:26Z",
+      "version": "9.2.201",
+      "versionDate": "2026-12-06T00:51:55Z",
       "versionDescription": "Release tag: 9.2.2-bab99bf\nThis was built using a _Linux_ workflow! Behavior should be 1 to 1 with building EeveeSpotify on macOS, and I believe it's best to be clear about it.\nEeveePrebuilt // 9.2.2-bab99bf\nThis version pulls the latest changes made up to the commit bab99bf in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.2-56043a4)\n- Forced has_lyrics on 9.1.xx and later so tracks without lyrics at least gets a lyrics request. (#287 - @samusun343-ai)\n- Made SponsorBlock make the player observer on the Esperanto state observable. (#286 - @samusun343-ai)\n- Fixed lyrics metadata misattribution. (#285 - @samusun343-ai)\n- EeveeSpotify now hides suppressed banner views rather than detaching them. (#284 - @samusun343-ai)\n- Changed where the Eevee downloader would store logs, and now it's combined with the tweak's logs. [2151be1]\n- Fixed lyrics for songs not being downloaded after a song is downloaded. [6dc3827]\n- Fixed the following issues: [6dc3827]\n- Liquid glass UI elements not appearing. (#274 - @aromey)\n- Unable to share to Instagram. (#279 - @baeseulcy)\n- Queue resetting back to the start (a.k.a repeating). (#278 - @Viewbob)\n- Changed some first-time settings to be on by default: [6dc4872]\n- Block App Store Rating Prompts → True\n- Block Telemetry → True\n- Clean Share Links → True\n- Fix Automix disappearing from Playback settings on Spotify 9.2.x [c6aa4d2]\n- Port speed & pitch controls from vitrine (#252 - @estrogencat)\n- Implement a more-indepth equalizer (#252- @estrogencat))\n- Hide podcast and video recommendations. (#249 - @alvaro5378)\n- Hide unwanted Home shelves, such as Popular Radio and New Music Friday, while keeping Daily Mix and other personal recommendations. (#249 - @alvaro5378)\n- Fix EeveeSpotify downloads being deleted when resetting EeveeSpotify's cache. (#288 - @mvanhorn)",
-      "downloadURL": "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.2-bab99bf/EeveePrebuilt-Patched_bab99bf-9.2.2.ipa",
-      "size": 134182507,
+      "downloadURL": "https://github.com/jimmysofat6864/EeveePrebuiltAltstoreRepo/releases/download/9.2.2-bab99bf/EeveePrebuilt-Patched_bab99bf-9.2.2.ipa",
+      "size": 133987425,
       "versions": [
         {
-          "version": "9.2.2",
-          "date": "2026-12-02T01:13:26Z",
+          "version": "9.2.201",
+          "date": "2026-12-06T00:51:55Z",
           "localizedDescription": "Release tag: 9.2.2-bab99bf\nThis was built using a _Linux_ workflow! Behavior should be 1 to 1 with building EeveeSpotify on macOS, and I believe it's best to be clear about it.\nEeveePrebuilt // 9.2.2-bab99bf\nThis version pulls the latest changes made up to the commit bab99bf in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.2-56043a4)\n- Forced has_lyrics on 9.1.xx and later so tracks without lyrics at least gets a lyrics request. (#287 - @samusun343-ai)\n- Made SponsorBlock make the player observer on the Esperanto state observable. (#286 - @samusun343-ai)\n- Fixed lyrics metadata misattribution. (#285 - @samusun343-ai)\n- EeveeSpotify now hides suppressed banner views rather than detaching them. (#284 - @samusun343-ai)\n- Changed where the Eevee downloader would store logs, and now it's combined with the tweak's logs. [2151be1]\n- Fixed lyrics for songs not being downloaded after a song is downloaded. [6dc3827]\n- Fixed the following issues: [6dc3827]\n- Liquid glass UI elements not appearing. (#274 - @aromey)\n- Unable to share to Instagram. (#279 - @baeseulcy)\n- Queue resetting back to the start (a.k.a repeating). (#278 - @Viewbob)\n- Changed some first-time settings to be on by default: [6dc4872]\n- Block App Store Rating Prompts → True\n- Block Telemetry → True\n- Clean Share Links → True\n- Fix Automix disappearing from Playback settings on Spotify 9.2.x [c6aa4d2]\n- Port speed & pitch controls from vitrine (#252 - @estrogencat)\n- Implement a more-indepth equalizer (#252- @estrogencat))\n- Hide podcast and video recommendations. (#249 - @alvaro5378)\n- Hide unwanted Home shelves, such as Popular Radio and New Music Friday, while keeping Daily Mix and other personal recommendations. (#249 - @alvaro5378)\n- Fix EeveeSpotify downloads being deleted when resetting EeveeSpotify's cache. (#288 - @mvanhorn)",
-          "downloadURL": "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.2-bab99bf/EeveePrebuilt-Patched_bab99bf-9.2.2.ipa",
-          "size": 134182507,
+          "downloadURL": "https://github.com/jimmysofat6864/EeveePrebuiltAltstoreRepo/releases/download/9.2.2-bab99bf/EeveePrebuilt-Patched_bab99bf-9.2.2.ipa",
+          "size": 133987425,
           "minOSVersion": "15.0",
-          "buildVersion": "920202587"
-        },
-        {
-          "version": "9.2.0",
-          "date": "2026-11-22T04:08:25Z",
-          "localizedDescription": "Release tag: 9.2.0-313ac37\nEeveeSpotify now supports downloading songs! This is currently only available for Spotify 9.2.0, and it may still have issues. Report any issues here.\nEeveePrebuilt // 9.2.0-313ac37\nThis version pulls the latest changes made up to the commit 313ac37 in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.0-11a318a)\n- Fixed Spotify elements appearing on the Now Playing screen. [313ac37]\n- This resolves issues #189 & #194 where the UI would incorrectly display elements in places where it shouldn't be.",
-          "downloadURL": "https://github.com/NotDarkn/EeveePrebuilt/releases/download/9.2.0-313ac37/EeveePrebuilt-Patched_313ac37-9.2.0.ipa",
-          "size": 149842301,
-          "minOSVersion": "15.0",
-          "buildVersion": "920002054"
+          "buildVersion": "920202587.1"
         }
       ],
-      "buildVersion": "920202587"
+      "buildVersion": "920202587.1"
     }
   ],
   "news": [
     {
       "title": "EeveePrebuilt 9.2.2-bab99bf",
       "identifier": "io.github.jimmysofat6864.eeveeprebuilt.patched.9.2.2-bab99bf",
-      "caption": "Spotify 9.2.2 (9.2.2-bab99bf) synced from NotDarkn/EeveePrebuilt.",
-      "date": "2026-12-02T01:13:26Z",
+      "caption": "Spotify 9.2.201 (9.2.2-bab99bf) synced from NotDarkn/EeveePrebuilt.",
+      "date": "2026-12-06T00:51:55Z",
       "tintColor": "#1DB954",
       "imageURL": "https://raw.githubusercontent.com/NotDarkn/EeveePrebuilt/Master/Images/banner3.png",
       "notify": false,
