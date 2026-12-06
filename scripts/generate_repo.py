@@ -186,9 +186,9 @@ def parse_fallback_version(tag_name: str) -> str:
     return match.group(1) if match else tag_name
 
 
-def load_cached_metadata(existing_path: Path) -> dict[str, dict[str, str]]:
-    """Build a downloadURL -> {version, buildVersion, minOSVersion, bundleIdentifier} cache."""
-    cache: dict[str, dict[str, str]] = {}
+def load_cached_metadata(existing_path: Path) -> dict[tuple[str, int], dict[str, str]]:
+    """Build a (downloadURL, size) -> {version, buildVersion, minOSVersion, bundleIdentifier} cache."""
+    cache: dict[tuple[str, int], dict[str, str]] = {}
     if not existing_path.exists():
         return cache
     try:
@@ -200,11 +200,12 @@ def load_cached_metadata(existing_path: Path) -> dict[str, dict[str, str]]:
         bundle_id = str(app.get("bundleIdentifier") or DEFAULT_BUNDLE_IDENTIFIER)
         for ver in app.get("versions") or []:
             dl = str(ver.get("downloadURL") or "").strip()
+            ver_size = int(ver.get("size") or 0)
             version = str(ver.get("version") or "").strip()
             build_version = str(ver.get("buildVersion") or "").strip()
             min_os = str(ver.get("minOSVersion") or DEFAULT_MIN_OS_VERSION).strip()
-            if dl and version and build_version:
-                cache[dl] = {
+            if dl and ver_size > 0 and version and build_version:
+                cache[(dl, ver_size)] = {
                     "version": version,
                     "buildVersion": build_version,
                     "minOSVersion": min_os,
@@ -217,12 +218,13 @@ def resolve_ipa_metadata(
     download_url: str,
     size: int,
     tag_name: str,
-    cache: dict[str, dict[str, str]],
+    cache: dict[tuple[str, int], dict[str, str]],
     inspect_remote: bool,
 ) -> dict[str, str]:
     """Resolve exact Info.plist version metadata from cache or remote IPA."""
-    if download_url in cache:
-        return cache[download_url]
+    cache_key = (download_url, size)
+    if cache_key in cache:
+        return cache[cache_key]
 
     if inspect_remote:
         try:
@@ -238,7 +240,7 @@ def resolve_ipa_metadata(
                     "minOSVersion": min_os,
                     "bundleIdentifier": bundle_id,
                 }
-                cache[download_url] = resolved
+                cache[cache_key] = resolved
                 return resolved
         except Exception as exc:
             print(
@@ -302,7 +304,7 @@ def normalize_date(published_at: str | None, created_at: str | None) -> str:
 def build_source_payload(
     releases: list[dict[str, Any]],
     spec: VariantSpec,
-    cache: dict[str, dict[str, str]],
+    cache: dict[tuple[str, int], dict[str, str]],
     inspect_remote: bool,
 ) -> dict[str, Any]:
     """Build a complete AltStore & SideStore compatible source dictionary."""
