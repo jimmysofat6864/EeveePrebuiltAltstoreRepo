@@ -2,8 +2,8 @@
 
 Auto-updated AltStore / SideStore repository for [NotDarkn/EeveePrebuilt](https://github.com/NotDarkn/EeveePrebuilt).
 
-- **Zero IPA rehosting:** `repo.json` and `patched.json` link directly to the `.ipa` assets on `NotDarkn/EeveePrebuilt` GitHub Releases.
-- **Always up to date:** A GitHub Actions workflow runs every 2 hours (and on manual trigger) to pull the latest releases, version numbers, file sizes, and changelogs.
+- **Automatic tweak updates:** Mirrors the latest Unpatched & Patched `.ipa` builds from `NotDarkn/EeveePrebuilt` with incremented `CFBundleShortVersionString` & `CFBundleVersion` values so SideStore and AltStore detect every tweak update automatically (keeping the latest 3 mirrored releases).
+- **Always up to date:** A GitHub Actions workflow runs every 2 hours (and on manual trigger) to sync new releases, version numbers, file sizes, and changelogs.
 
 ---
 
@@ -40,3 +40,43 @@ After pushing this repository to GitHub:
    - Go to **Settings → Actions → General → Workflow permissions** and ensure **Read and write permissions** is enabled so `.github/workflows/update-repo.yml` can commit updated `repo.json` and `patched.json`.
 3. **Run the initial sync (optional):**
    - Go to **Actions → Update AltStore/SideStore Repo → Run workflow** to trigger an immediate sync anytime.
+
+---
+
+## Credits
+
+<details>
+  <summary>
+    <b>EeveePrebuilt</b>
+  </summary>
+
+- [NotDarkn](https://github.com/NotDarkn) - EeveePrebuilt
+- [estrogencat](https://github.com/estrogencat) - EeveeIPA (_motivator for EeveePrebuilt_)
+- [uhhwave](https://github.com/uhhwave) - Creating the Linux workflow
+
+</details>
+
+<details>
+  <summary>
+    <b>EeveeSpotifyReincarnated</b>
+  </summary>
+
+- [SideloadLabs](https://github.com/SideloadLabs) - EeveeSpotifyReincarnated
+  - [jaydenjcpy](https://github.com/jaydenjcpy) - Creator of EeveeSpotifyReincarnated
+  - [Ryuk](https://github.com/faroukbmiled) - True Shuffle, App Icon, Spotify v9.1.46+ Support
+  - [Mod4](https://github.com/M0d-4) - Custom Lyrics, iPadUI fix
+- [estrogencat](https://github.com/estrogencat) - Icon Fixes
+- [Spikerko](https://github.com/Spikerko) - SpicyLyrics
+- [Glongq](https://github.com/Glongq) - Pixie Download Manager
+
+</details>
+
+<details>
+  <summary>
+    <b>EeveeSpotify</b>
+  </summary>
+
+- [whoeevee](https://github.com/whoeevee) - EeveeSpotify & EeveeSpotifyReborn, where all this started
+- [Skye](https://github.com/Meeep1) - EeveeSpotifyRevivedPublic (_the backbone of EeveeSpotifyReincarnated_)
+
+</details>
