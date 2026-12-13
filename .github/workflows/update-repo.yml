@@ -47,9 +47,22 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add repo.json patched.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync EeveePrebuilt releases"
+            git push
             exit 0
           fi
-          git commit -m "chore: sync EeveePrebuilt releases"
-          git push
+
+          # Reset GitHub's 60-day cron inactivity timer if no commits occurred in the last 45 days.
+          last_ts=$(git log -1 --format=%ct)
+          now_ts=$(date -u +%s)
+          age_days=$(( (now_ts - last_ts) / 86400 ))
+          if [ "$age_days" -ge 45 ]; then
+            date -u +%Y-%m-%dT%H:%M:%SZ > .github/heartbeat.txt
+            git add .github/heartbeat.txt
+            git commit -m "chore: keep scheduled workflow active"
+            git push
+            echo "Committed 45-day heartbeat."
+          else
+            echo "No changes to commit (last commit ${age_days} day(s) ago)."
+          fi
