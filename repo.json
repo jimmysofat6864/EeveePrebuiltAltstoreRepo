@@ -18,12 +18,21 @@
       "iconURL": "https://raw.githubusercontent.com/NotDarkn/EeveePrebuilt/Master/Assets/AppIcon/EeveeCustom%403x.png",
       "tintColor": "#1DB954",
       "category": "entertainment",
-      "version": "9.2.1001",
-      "versionDate": "2026-12-21T03:14:16Z",
-      "versionDescription": "Release tag: 9.2.10-099df7e\nThis is a beta build of EeveeSpotifyReincarnated 7.6.0. If there are any issues, make sure to report them here.\nEeveePrebuilt // 9.2.10-099df7e\nThis version pulls the latest changes made up to the commit 099df7e in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.2-bab99bf)\n- Updated Spotify to version 9.2.10.3040 (v9.2.10)\n- Fixed several issues with parts of the tweak, such as Lyrics, Glass Tab Bar, LRCLIB, Lyrics Cards, Glass Playlists, and more. (@samusun343-ai)\n- Small bug fixes and hardening: crash guards, probe gating, thread confinement [5c23252 - @samusun343-ai]\n- Fixed AltServer crashes, alternative icons, hiding all cards, download buttons, and session logouts. [2f73296]\n- Fixed hiding all player cards (again), lyrics views not appearing with LiriQo, and made per lyrics offset toggleable.\n- Improved Pixie Manager: [@Glongq]\n- Added downloading support for 9.2.6 and Offline Backup. [66f2ddc]\n- Added downloading support for 9.2.10. [df5c588 - @uhhwave]\n- Show Spotify's Manage downloads in the album/playlist \"...\" menu [8724411]\n- Snap speed to semitones when pitch follows speed [#334 - @milotek]\n- Added Adaptive Light / Dark Theme for Liquid Glass and enhanced Liquid Glass dock. [#332 - @jiqimaooo]\n- Optimized scroll / tab performance with Liquid Glass, fixed drawer crashes, and polished the Light / Dark theme & dock stability. [#354 - @jiqimaooo]\n- More ad-blocking fixes, (attempted) Siri Fixes, (attempted) Fixing Custom Lyrics View RAM usage & performance [4f148d0]",
-      "downloadURL": "https://github.com/jimmysofat6864/EeveePrebuiltAltstoreRepo/releases/download/9.2.10-099df7e/EeveePrebuilt-Unpatched_099df7e-9.2.10.ipa",
-      "size": 138441277,
+      "version": "9.2.1002",
+      "versionDate": "2026-12-23T22:26:07Z",
+      "versionDescription": "Release tag: 9.2.10-ddda486\nThis is a beta build of EeveeSpotifyReincarnated 7.6.0. If there are any issues, make sure to report them here.\nEeveePrebuilt // 9.2.10-ddda486\nThis version pulls the latest changes made up to the commit ddda486 in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.10-099df7e)\n- Added customizable progress bar icons, supporting Spotify's built-in Easter eggs, custom images, and emojis. (#351 - @mc-c0rp)\n- Added Apple Music-style transitions between the mini player and Now Playing screen, supporting both tapping and swiping. (#349 - @mc-c0rp)\n- Added Liquid Glass-inspired mini player animations that respond to touch and dragging. (#347 - @mc-c0rp)\n- Added a Live player motion setting to toggle the new player animations. (#347, #349 - @mc-c0rp)\n- Redesigned connectivity and session notices into collapsible, floating Liquid Glass banners on iOS 26 and higher. (#352 - @mc-c0rp)\n- Updated localizations to be compatible with the new features. (#351, #347, #352 - @mc-c0rp)\n- Enabled offline lyrics support in generic builds. [ddda486]\n- Improved offline lyrics compatibility with Spotify 9.2.4, 9.2.8, and 9.2.10. [ddda486]",
+      "downloadURL": "https://github.com/jimmysofat6864/EeveePrebuiltAltstoreRepo/releases/download/9.2.10-ddda486/EeveePrebuilt-Unpatched_ddda486-9.2.10.ipa",
+      "size": 138522159,
       "versions": [
+        {
+          "version": "9.2.1002",
+          "date": "2026-12-23T22:26:07Z",
+          "localizedDescription": "Release tag: 9.2.10-ddda486\nThis is a beta build of EeveeSpotifyReincarnated 7.6.0. If there are any issues, make sure to report them here.\nEeveePrebuilt // 9.2.10-ddda486\nThis version pulls the latest changes made up to the commit ddda486 in the EeveeSpotifyReincarnated repo.\nChangelog (vs. 9.2.10-099df7e)\n- Added customizable progress bar icons, supporting Spotify's built-in Easter eggs, custom images, and emojis. (#351 - @mc-c0rp)\n- Added Apple Music-style transitions between the mini player and Now Playing screen, supporting both tapping and swiping. (#349 - @mc-c0rp)\n- Added Liquid Glass-inspired mini player animations that respond to touch and dragging. (#347 - @mc-c0rp)\n- Added a Live player motion setting to toggle the new player animations. (#347, #349 - @mc-c0rp)\n- Redesigned connectivity and session notices into collapsible, floating Liquid Glass banners on iOS 26 and higher. (#352 - @mc-c0rp)\n- Updated localizations to be compatible with the new features. (#351, #347, #352 - @mc-c0rp)\n- Enabled offline lyrics support in generic builds. [ddda486]\n- Improved offline lyrics compatibility with Spotify 9.2.4, 9.2.8, and 9.2.10. [ddda486]",
+          "downloadURL": "https://github.com/jimmysofat6864/EeveePrebuiltAltstoreRepo/releases/download/9.2.10-ddda486/EeveePrebuilt-Unpatched_ddda486-9.2.10.ipa",
+          "size": 138522159,
+          "minOSVersion": "15.0",
+          "buildVersion": "921003040.2"
+        },
         {
           "version": "9.2.1001",
           "date": "2026-12-21T03:14:16Z",
@@ -43,19 +52,19 @@
           "buildVersion": "920202587.2"
         }
       ],
-      "buildVersion": "921003040.1"
+      "buildVersion": "921003040.2"
     }
   ],
   "news": [
     {
-      "title": "EeveePrebuilt 9.2.10-099df7e",
-      "identifier": "io.github.jimmysofat6864.eeveeprebuilt.unpatched.9.2.10-099df7e",
-      "caption": "Spotify 9.2.1001 (9.2.10-099df7e) synced from NotDarkn/EeveePrebuilt.",
-      "date": "2026-12-21T03:14:16Z",
+      "title": "EeveePrebuilt 9.2.10-ddda486",
+      "identifier": "io.github.jimmysofat6864.eeveeprebuilt.unpatched.9.2.10-ddda486",
+      "caption": "Spotify 9.2.1002 (9.2.10-ddda486) synced from NotDarkn/EeveePrebuilt.",
+      "date": "2026-12-23T22:26:07Z",
       "tintColor": "#1DB954",
       "imageURL": "https://raw.githubusercontent.com/NotDarkn/EeveePrebuilt/Master/Images/banner3.png",
       "notify": false,
-      "url": "https://github.com/NotDarkn/EeveePrebuilt/releases/tag/9.2.10-099df7e",
+      "url": "https://github.com/NotDarkn/EeveePrebuilt/releases/tag/9.2.10-ddda486",
       "appID": "com.spotify.client"
     }
   ]
